@@ -1,0 +1,14 @@
+runs/
+build/
+devel/
+install/
+.backup*/
+.stage*/
+.catkin_workspace
+*.lock
+*.log
+*.bag*
+*.jsonl
+__pycache__/
+*.pyc
+.env

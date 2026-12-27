@@ -1,0 +1,6 @@
+<launch>
+  <arg name="rviz" default="true"/>
+  <include if="$(arg rviz)" file="$(find mapping)/launch/rviz_sim.launch"/>
+  <include file="$(find planning)/launch/fake_target.launch"/>
+  <include file="$(find planning)/launch/simulation1.launch"/>
+</launch>
