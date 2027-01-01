@@ -1,0 +1,15 @@
+[Unit]
+Description=Passive IMU and VINS freshness monitor for the existing watchdog
+After=docker.service vins-onekey.service
+StartLimitIntervalSec=0
+[Service]
+User=orangepi
+Group=orangepi
+RuntimeDirectory=phase5-health
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/docker run --rm --init --name phase5_health_rx --network host --read-only --tmpfs /tmp:rw,size=32m,mode=1777 --cap-drop ALL --security-opt=no-new-privileges --user 1000:1001 -e HOME=/tmp -e ROS_IP=127.0.0.1 -e ROS_MASTER_URI=http://127.0.0.1:11311 -v /run/phase5-health:/state -v /home/orangepi/faster_tracker/phase5/5a2e/health.py:/health.py:ro --entrypoint /bin/bash vins-noetic-arm64:v3 -ec 'mkdir -p /tmp/.ros/log; source /opt/ros/noetic/setup.bash; exec python3 -B /health.py'
+Restart=always
+RestartSec=15
+TimeoutStopSec=12
+[Install]
+WantedBy=multi-user.target
